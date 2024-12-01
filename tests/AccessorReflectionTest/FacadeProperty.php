@@ -8,11 +8,11 @@ class FacadeProperty
 {
     use AccessorTrait;
 
-    private $private;
+    private mixed $private;
 
-    private $facade;
+    private mixed $facade;
 
-    protected function set_facade()
+    protected function set_facade(): void
     {
     }
 

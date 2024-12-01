@@ -17,9 +17,9 @@ class B implements HasAccessor
  */
 class PropertyWithGetterAndForcedExport extends B
 {
-    public $property = "value";
+    public string $property = "value";
 
-    public function __sleep()
+    public function __sleep(): array
     {
         return parent::__sleep() + [
 
@@ -28,7 +28,7 @@ class PropertyWithGetterAndForcedExport extends B
         ];
     }
 
-    protected function lazy_get_property()
+    protected function lazy_get_property(): string
     {
         return "lazy_value";
     }

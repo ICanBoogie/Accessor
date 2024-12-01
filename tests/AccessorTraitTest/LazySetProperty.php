@@ -8,19 +8,19 @@ class LazySetProperty
 {
     use AccessorTrait;
 
-    protected $property;
+    protected string $property;
 
-    protected function lazy_set_property($value)
+    protected function lazy_set_property(string $value): string
     {
         return strtoupper($value);
     }
 
-    protected function get_property()
+    protected function get_property(): string
     {
         return $this->property;
     }
 
-    public function __constructor()
+    public function __constructor(): void
     {
         unset($this->property);
     }

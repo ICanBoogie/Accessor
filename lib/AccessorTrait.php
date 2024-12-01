@@ -25,7 +25,7 @@ trait AccessorTrait
 {
     use FormatAsSnake;
 
-    public function __get($property)
+    public function __get(string $property): mixed
     {
         return $this->accessor_get($property);
     }
@@ -33,7 +33,7 @@ trait AccessorTrait
     /**
      * @throws ReflectionException
      */
-    public function __set($property, $value)
+    public function __set(string $property, mixed $value): void
     {
         $this->accessor_set($property, $value);
     }
@@ -78,10 +78,8 @@ trait AccessorTrait
      * Returns the value of an inaccessible property.
      *
      * The method tries to get the property using the getter and lazy getter methods.
-     *
-     * @return mixed
      */
-    private function accessor_get(string $property)
+    private function accessor_get(string $property): mixed
     {
         $method = static::accessor_format(
             $property,
@@ -108,21 +106,19 @@ trait AccessorTrait
     /**
      * Sets the value of an inaccessible property.
      *
-     * The method is called because the property does not exist, its visibility is
-     * _protected_ or _private_, or because although it is visible it was unset and is no
+     * The method is called because the property doesn't exist, its visibility is
+     * _protected_ or _private_, or because although it is visible, it was unset and is no
      * longer accessible.
      *
-     * A `set_<property>` method can be used the handle virtual properties, for instance a
+     * A `set_<property>` method can be used to handle virtual properties, for instance, a
      * `minute` property that would alter a `second` property.
      *
      * A `lazy_set_<property>` method can be used to set properties that are protected or
-     * private, which can be used to make properties write-only for example.
-     *
-     * @param mixed $value
+     * private, which can be used to make properties write-only, for example.
      *
      * @throws ReflectionException
      */
-    private function accessor_set(string $property, $value): void
+    private function accessor_set(string $property, mixed $value): void
     {
         $method = static::accessor_format(
             $property,
@@ -159,7 +155,7 @@ trait AccessorTrait
      * @throws PropertyNotReadable when the property is not accessible or is write-only
      * (the property is not defined and only a setter is available).
      */
-    private function assert_property_is_readable(string $property): void
+    private function assert_property_is_readable(string $property): never
     {
         try {
             $reflexion_class = new ReflectionClass($this);

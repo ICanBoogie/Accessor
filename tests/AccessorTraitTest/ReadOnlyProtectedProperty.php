@@ -12,9 +12,9 @@ class ReadOnlyProtectedProperty implements HasAccessor
 {
     use AccessorTrait;
 
-    protected $property = 'success';
+    protected string $property = 'success';
 
-    protected function get_property()
+    protected function get_property(): string
     {
         return $this->property;
     }

@@ -19,12 +19,12 @@ trait SerializableTrait
     /**
      * @throws ReflectionException
      */
-    public function __sleep()
+    public function __sleep(): array
     {
         return $this->accessor_sleep();
     }
 
-    public function __wakeup()
+    public function __wakeup(): void
     {
         $this->accessor_wakeup();
     }

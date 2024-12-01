@@ -13,7 +13,7 @@ class LazyProperty implements HasAccessor
 {
     use AccessorTrait;
 
-    protected function lazy_get_property()
+    protected function lazy_get_property(): string
     {
         return "success";
     }

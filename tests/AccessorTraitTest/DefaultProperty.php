@@ -6,7 +6,7 @@ use ICanBoogie\Accessor\AccessorTrait;
 use ICanBoogie\Accessor\HasAccessor;
 
 /**
- * @property mixed $value
+ * @property string $value
  */
 class DefaultProperty implements HasAccessor
 {
@@ -14,7 +14,7 @@ class DefaultProperty implements HasAccessor
 
     public $value;
 
-    protected function get_value()
+    protected function get_value(): string
     {
         return "default-value";
     }

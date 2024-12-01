@@ -33,29 +33,20 @@ interface HasAccessor
     /**
      * Returns the value of a property.
      *
-     * @param string $property
-     *
-     * @return mixed
-     *
      * @throws PropertyNotDefined when the property is not defined.
      * @throws PropertyNotReadable when the property is not accessible or is write-only
      * (the property is not defined and only a setter is available).
      * @throws ReflectionException
      */
-    public function __get($property);
+    public function __get(string $property): mixed;
 
     /**
      * Sets the value of a property.
      *
-     * @param string $property
-     * @param mixed $value
-     *
-     * @return void
-     *
-     * @throws PropertyNotWritable when the property doesn't exists, has no lazy
+     * @throws PropertyNotWritable when the property doesn't exist, has no lazy
      * getter and is not public; or when only a getter is implemented.
      */
-    public function __set($property, $value);
+    public function __set(string $property, mixed $value): void;
 
     /**
      * Whether an object has a property.

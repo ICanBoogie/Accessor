@@ -9,5 +9,5 @@ class UnsetPublicProperty implements HasAccessor
 {
     use AccessorTrait;
 
-    public $property;
+    public mixed $property;
 }

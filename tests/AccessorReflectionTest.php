@@ -27,6 +27,7 @@ class AccessorReflectionTest extends TestCase
     {
         $a = new FacadeProperty();
 
+        // @phpstan-ignore-next-line
         $properties = AccessorReflection::resolve_facade_properties($a);
 
         $this->assertCount(1, $properties);

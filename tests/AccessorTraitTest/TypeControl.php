@@ -18,22 +18,17 @@ final class TypeControl implements HasAccessor
      */
     use AccessorTrait;
 
-    /**
-     * @var DateTimeInterface|string|null
-     */
-    private $datetime;
+    private DateTimeInterface|string|null $datetime;
 
     /**
      * @throws Exception
-     *
-     * @return DateTimeInterface|null
      */
-    private function get_datetime()
+    private function get_datetime(): ?DateTimeInterface
     {
-        $datetime = $this->datetime;
+        $datetime = $this->datetime ?? null;
 
-        if (!$datetime) {
-            return  null;
+        if ($datetime === null) {
+            return null;
         }
 
         if (!$datetime instanceof DateTimeInterface) {
@@ -43,12 +38,7 @@ final class TypeControl implements HasAccessor
         return $datetime;
     }
 
-    /**
-     * @param mixed $datetime
-     *
-     * @return void
-     */
-    private function set_datetime($datetime)
+    private function set_datetime(mixed $datetime): void
     {
         $this->datetime = $datetime;
     }

@@ -14,14 +14,14 @@ class VirtualProperty implements HasAccessor
     use AccessorTrait;
     use SerializableTrait;
 
-    public $seconds = 0;
+    public int $seconds = 0;
 
-    protected function set_minutes($minute)
+    protected function set_minutes(int $minute): void
     {
         $this->seconds = $minute * 60;
     }
 
-    protected function get_minutes()
+    protected function get_minutes(): int
     {
         return $this->seconds / 60;
     }
