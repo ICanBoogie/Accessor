@@ -20,9 +20,9 @@ interface HasAccessor
     /**
      * Formats an accessor method name.
      *
-     * @param string $type One of {@link ACCESSOR_TYPE_GETTER} and {@link ACCESSOR_TYPE_SETTER}.
-     * @param string $lazy One of {@link ACCESSOR_IS_NOT_LAZY} and {@link ACCESSOR_IS_LAZY}.
-     * Defaults to {@link ACCESSOR_IS_NOT_LAZY}.
+     * @param string $type One of {@see ACCESSOR_TYPE_GETTER} and {@see ACCESSOR_TYPE_SETTER}.
+     * @param string $lazy One of {@see ACCESSOR_IS_NOT_LAZY} and {@see ACCESSOR_IS_LAZY}.
+     * Defaults to {@see ACCESSOR_IS_NOT_LAZY}.
      */
     public static function accessor_format(
         string $property,

@@ -238,7 +238,7 @@ trait AccessorTrait
      * Asserts that an accessor is not implemented.
      *
      * @param string $type
-     *     One of {@link HasAccessor::ACCESSOR_TYPE_GETTER} and {@link HasAccessor::ACCESSOR_TYPE_SETTER}.
+     *     One of {@see HasAccessor::ACCESSOR_TYPE_GETTER} and {@see HasAccessor::ACCESSOR_TYPE_SETTER}.
      * @param callable():PropertyError $exception_factory
      */
     private function assert_no_accessor(string $property, string $type, callable $exception_factory): void

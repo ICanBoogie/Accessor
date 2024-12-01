@@ -76,7 +76,7 @@ final class AccessorReflection
      * A façade property is a combination of a private property with the corresponding volatile
      * getter and setter.
      *
-     * @param class-string|HasAccessor $reference Class name or instance implementing {@link HasAccessor}.
+     * @param class-string|HasAccessor $reference Class name or instance implementing {@see HasAccessor}.
      *
      * @return ReflectionProperty[]
      *
