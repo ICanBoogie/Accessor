@@ -1,4 +1,26 @@
-# Migration
+# CHANGELOG
+
+## v7.0.0
+
+### New Requirements
+
+- Requires `icanboogie/common` v7.0.
+
+### New features
+
+None
+
+### Backward Incompatible Changes
+
+None
+
+### Deprecated Features
+
+None
+
+### Other Changes
+
+None
 
 ## v4.x to v6.x
 
@@ -24,7 +46,7 @@ None
 
 <!--
 
-## vX.x to vX.x
+## vX.x.x
 
 ### New Requirements
 
