@@ -1,5 +1,4 @@
 .php-cs-fixer.cache
-.php-cs-fixer.dist.php
 .phpunit.result.cache
 build
 composer.lock

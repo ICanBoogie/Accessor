@@ -1,8 +1,7 @@
 # Accessor
 
 [![Release](https://img.shields.io/packagist/v/icanboogie/accessor.svg)](https://packagist.org/packages/icanboogie/accessor)
-[![Code Quality](https://img.shields.io/scrutinizer/g/ICanBoogie/Accessor.svg)](https://scrutinizer-ci.com/g/ICanBoogie/Accessor)
-[![Code Coverage](https://img.shields.io/coveralls/ICanBoogie/Accessor.svg)](https://coveralls.io/r/ICanBoogie/Accessor)
+[![Code Coverage](https://coveralls.io/repos/github/ICanBoogie/Accessor/badge.svg?branch=7.0)](https://coveralls.io/r/ICanBoogie/Accessor?branch=7.0)
 [![Downloads](https://img.shields.io/packagist/dt/icanboogie/accessor.svg)](https://packagist.org/packages/icanboogie/accessor)
 
 The **icanboogie/accessor** package allows classes to implement [ICanBoogie][]'s accessor
@@ -10,12 +9,43 @@ design pattern. Using a combination of getters, setters, properties, and propert
 you can create read-only properties, write-only properties, virtual properties;
 and implement defaults, type control, guarding, and lazy loading.
 
+> [!NOTE]
+> This package can be replaced with PHP 8.4 property hooks.
+
+```php
+<?php
+
+use ICanBoogie\Accessor\AccessorTrait;
+
+/**
+ * @property-read string $name
+ */
+class Person
+{
+    use AccessorTrait;
+
+    protected function get_name(): string
+    {
+        return $this->name;
+    }
+
+    public function __construct(
+        private string $name
+    ) {
+    }
+}
+
+$person = new Person("Madonna");
+echo $person->name;      // Madonna
+$person->name = "Cher";  // throws ICanBoogie\PropertyNotWritable
+```
+
 
 
 #### Installation
 
-```bash
-composer require icanboogie/inflector
+```shell
+composer require icanboogie/accessor
 ```
 
 
@@ -293,7 +323,7 @@ class Article
     public $title;
     public $slug;
 
-    public function __construct(string $title, string $slug = null)
+    public function __construct(string $title, ?string $slug = null)
     {
         $this->title = $title;
 
@@ -556,39 +586,31 @@ echo $a->camelProperty;   // value
 
 ## Continuous Integration
 
-The project is continuously tested by [GitHub actions](https://github.com/ICanBoogie/Accessor/actions).
+The project is continuously tested by [GitHub Actions](https://github.com/ICanBoogie/Accessor/actions).
 
-[![Tests](https://github.com/ICanBoogie/Accessor/workflows/test/badge.svg)](https://github.com/ICanBoogie/Accessor/actions?query=workflow%3Atest)
-[![Static Analysis](https://github.com/ICanBoogie/Accessor/workflows/static-analysis/badge.svg)](https://github.com/ICanBoogie/Accessor/actions?query=workflow%3Astatic-analysis)
-[![Code Style](https://github.com/ICanBoogie/Accessor/workflows/code-style/badge.svg)](https://github.com/ICanBoogie/Accessor/actions?query=workflow%3Acode-style)
+[![Tests](https://github.com/ICanBoogie/Accessor/actions/workflows/test.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/Accessor/actions/workflows/test.yml)
+[![Static Analysis](https://github.com/ICanBoogie/Accessor/actions/workflows/static-analysis.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/Accessor/actions/workflows/static-analysis.yml)
+[![Code Style](https://github.com/ICanBoogie/Accessor/actions/workflows/code-style.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/Accessor/actions/workflows/code-style.yml)
 
 
 
 ## Code of Conduct
 
 This project adheres to a [Contributor Code of Conduct](CODE_OF_CONDUCT.md). By participating in
-this project and its community, you are expected to uphold this code.
+this project and its community, you're expected to uphold this code.
 
 
 
 ## Contributing
 
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
-
-
-
-## License
-
-**icanboogie/accessor** is released under the [BSD-3-Clause](LICENSE).
+See [CONTRIBUTING](CONTRIBUTING.md) for details.
 
 
 
 
-[documentation]:       https://icanboogie.org/api/accessor/master/
-[AccessorCamelTrait]:  https://icanboogie.org/api/accessor/master/class-ICanBoogie.Accessor.AccessorCamelTrait.html
-[AccessorTrait]:       https://icanboogie.org/api/accessor/master/class-ICanBoogie.Accessor.AccessorTrait.html
-[FormatAsCamel]:       https://icanboogie.org/api/accessor/master/class-ICanBoogie.Accessor.FormatAsCamel.html
-[HasAccessor]:         https://icanboogie.org/api/accessor/master/class-ICanBoogie.Accessor.HasAccessor.html
+[AccessorCamelTrait]:  lib/AccessorCamelTrait.php
+[AccessorTrait]:       lib/AccessorTrait.php
+[HasAccessor]:         lib/HasAccessor.php
 [PropertyNotWritable]: https://icanboogie.org/api/common/1.2/class-ICanBoogie.PropertyNotWritable.html
 [PropertyNotReadable]: https://icanboogie.org/api/common/1.2/class-ICanBoogie.PropertyNotReadable.html
 [ICanBoogie]:          https://icanboogie.org
