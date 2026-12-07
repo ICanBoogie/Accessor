@@ -17,10 +17,14 @@ class B implements HasAccessor
  */
 class PropertyWithGetterAndForcedExport extends B
 {
-    public $property = "value";
+    public string $property = "value";
 
-    public function __sleep()
+    /**
+     * @return string[]
+     */
+    public function __sleep(): array
     {
+        // @phpstan-ignore return.type (PHP ignores the keys, the union relies on them)
         return parent::__sleep() + [
 
             'property' => 'property'
@@ -28,7 +32,7 @@ class PropertyWithGetterAndForcedExport extends B
         ];
     }
 
-    protected function lazy_get_property()
+    protected function lazy_get_property(): string
     {
         return "lazy_value";
     }

@@ -44,11 +44,11 @@ final class TypeControl implements HasAccessor
     }
 
     /**
-     * @param mixed $datetime
+     * @param DateTimeInterface|string|null $datetime
      *
      * @return void
      */
-    private function set_datetime($datetime)
+    private function set_datetime($datetime): void
     {
         $this->datetime = $datetime;
     }

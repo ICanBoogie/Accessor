@@ -8,7 +8,7 @@ class PrivateProperty
 {
     use AccessorTrait;
 
-    public $public;
-    protected $protected;
-    private $private;
+    public mixed $public = null;
+    protected mixed $protected = null;
+    private mixed $private = null;
 }

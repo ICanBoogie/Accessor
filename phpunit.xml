@@ -1,18 +1,23 @@
 <?xml version="1.0"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.3/phpunit.xsd"
+         beStrictAboutOutputDuringTests="true"
+         bootstrap="tests/bootstrap.php"
          colors="true"
-         bootstrap="./vendor/autoload.php"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnPhpunitDeprecations="true"
+         displayDetailsOnIncompleteTests="true"
+         executionOrder="defects"
 >
-    <coverage/>
     <testsuites>
         <testsuite name="icanboogie/accessor">
-            <directory>./tests</directory>
+            <directory>tests</directory>
         </testsuite>
     </testsuites>
     <source>
         <include>
-            <directory>./lib</directory>
+            <directory>lib</directory>
         </include>
     </source>
 </phpunit>

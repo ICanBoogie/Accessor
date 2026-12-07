@@ -12,9 +12,9 @@ class ReadOnlyVirtualProperty implements HasAccessor
 {
     use AccessorTrait;
 
-    public $another_property;
+    public ?string $another_property = null;
 
-    protected function get_property()
+    protected function get_property(): ?string
     {
         return $this->another_property;
     }

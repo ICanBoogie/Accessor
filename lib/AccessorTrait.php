@@ -25,12 +25,20 @@ trait AccessorTrait
 {
     use FormatAsSnake;
 
+    /**
+     * @param string $property
+     *
+     * @return mixed
+     */
     public function __get($property)
     {
         return $this->accessor_get($property);
     }
 
     /**
+     * @param string $property
+     * @param mixed $value
+     *
      * @throws ReflectionException
      */
     public function __set($property, $value)

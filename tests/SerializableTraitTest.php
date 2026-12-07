@@ -75,6 +75,7 @@ class SerializableTraitTest extends TestCase
         $a->datetime = new \DateTime();
         $b = unserialize(serialize($a));
 
+        $this->assertInstanceOf(DateTimeProperty::class, $b);
         $this->assertEquals(
             $a->datetime->format(DATE_RFC3339_EXTENDED),
             $b->datetime->format(DATE_RFC3339_EXTENDED)

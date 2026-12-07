@@ -1,0 +1,133 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\HasPropertyFixture\:\:\$dynamic\.$#'
+			identifier: property.notFound
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Access to an undefined property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\HasPropertyFixtureCamel\:\:\$dynamic\.$#'
+			identifier: property.notFound
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Access to an undefined property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\PropertyList\:\:\$undefined\.$#'
+			identifier: property.notFound
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Access to an undefined property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\UndefinedProperty\:\:\$undefined\.$#'
+			identifier: property.notFound
+			count: 2
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Dead catch \- ICanBoogie\\PropertyNotDefined is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Expression "\$a\-\>property" on a separate line does not do anything\.$#'
+			identifier: expr.resultUnused
+			count: 4
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Expression "\$a\-\>undefined" on a separate line does not do anything\.$#'
+			identifier: expr.resultUnused
+			count: 2
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\ReadOnlyPrivateProperty\:\:\$property is not writable\.$#'
+			identifier: assign.propertyReadOnly
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\ReadOnlyProtectedProperty\:\:\$property \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\ReadOnlyVirtualProperty\:\:\$property is not writable\.$#'
+			identifier: assign.propertyReadOnly
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\WriteOnlyPrivateProperty\:\:\$property is not readable\.$#'
+			identifier: property.writeOnly
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\AccessorTraitTest\\WriteOnlyVirtualProperty\:\:\$property is not readable\.$#'
+			identifier: property.writeOnly
+			count: 1
+			path: tests/AccessorTraitTest.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedProperties\:\:\$private is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedProperties.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedProperties\:\:\$private_with_getter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedProperties.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedProperties\:\:\$private_with_getter_and_setter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedProperties.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedProperties\:\:\$private_with_lazy_getter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedProperties.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedProperties\:\:\$private_with_setter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedProperties.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedPropertiesCamel\:\:\$private is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedPropertiesCamel.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedPropertiesCamel\:\:\$privateWithGetter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedPropertiesCamel.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedPropertiesCamel\:\:\$privateWithGetterAndSetter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedPropertiesCamel.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedPropertiesCamel\:\:\$privateWithLazyGetter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedPropertiesCamel.php
+
+		-
+			message: '#^Property Test\\ICanBoogie\\Accessor\\SerializableTraitTest\\InheritedMixedPropertiesCamel\:\:\$privateWithSetter is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: tests/SerializableTraitTest/InheritedMixedPropertiesCamel.php

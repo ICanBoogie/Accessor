@@ -2,6 +2,7 @@
 
 namespace ICanBoogie\Accessor;
 
+use Closure;
 use ReflectionClass;
 use ReflectionException;
 use ReflectionProperty;
@@ -67,7 +68,7 @@ final class AccessorReflection
             $class_reflection = $class_reflection->getParentClass();
         }
 
-        return $cached = $private_properties ? array_merge(...$private_properties) : []; // @phpstan-ignore-line
+        return $cached = array_merge(...$private_properties);
     }
 
     /**
@@ -92,7 +93,9 @@ final class AccessorReflection
         }
 
         $facade_properties = [];
-        $format = [ $reference, 'accessor_format' ](...); // @phpstan-ignore-line
+        /** @var Closure(string, string): string $format */
+        // @phpstan-ignore callable.nonCallable (classes using the traits don't have to implement HasAccessor)
+        $format = [ $reference, 'accessor_format' ](...);
 
         foreach (self::resolve_private_properties($reference) as $property) {
             $name = $property->name;

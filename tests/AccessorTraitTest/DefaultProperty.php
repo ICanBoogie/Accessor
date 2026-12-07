@@ -12,9 +12,9 @@ class DefaultProperty implements HasAccessor
 {
     use AccessorTrait;
 
-    public $value;
+    public mixed $value = null;
 
-    protected function get_value()
+    protected function get_value(): string
     {
         return "default-value";
     }

@@ -4,26 +4,31 @@ on:
 - push
 - pull_request
 
+# Packages in a dependency cycle must set the root version:
+# env:
+#   COMPOSER_ROOT_VERSION: 7.0.x-dev
+
 jobs:
   phpstan:
     name: phpstan
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v5
     - name: Install PHP
       uses: shivammathur/setup-php@v2
       with:
-        php-version: "8.1"
+        php-version: latest
         ini-values: memory_limit=-1
         tools: composer:v2
     - name: Cache dependencies
-      uses: actions/cache@v2
+      uses: actions/cache@v6
       with:
         path: |
           ~/.composer/cache
           vendor
-        key: phpstan-deps
+        key: "phpstan-${{ hashFiles('composer.json') }}"
+        restore-keys: "phpstan-"
 
     - name: Install dependencies
       run: composer install --no-interaction --no-progress

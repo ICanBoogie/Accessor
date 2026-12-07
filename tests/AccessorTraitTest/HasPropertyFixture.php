@@ -9,13 +9,13 @@ class HasPropertyFixture
 {
     use AccessorTrait;
 
-    public $public;
-    protected $protected;
-    private $private;
+    public mixed $public = null;
+    protected mixed $protected = null;
+    private mixed $private = null;
 
-    public $unset_public;
-    protected $unset_protected;
-    private $unset_private;
+    public mixed $unset_public = null;
+    protected mixed $unset_protected = null;
+    private mixed $unset_private = null;
 
     public function __construct()
     {
@@ -24,19 +24,19 @@ class HasPropertyFixture
         unset($this->unset_private);
     }
 
-    protected function get_readonly()
+    protected function get_readonly(): void
     {
     }
 
-    protected function lazy_get_lazy_readonly()
+    protected function lazy_get_lazy_readonly(): void
     {
     }
 
-    protected function set_writeonly()
+    protected function set_writeonly(): void
     {
     }
 
-    protected function lazy_set_lazy_writeonly()
+    protected function lazy_set_lazy_writeonly(): void
     {
     }
 }

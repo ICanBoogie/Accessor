@@ -11,39 +11,39 @@ class MixedPropertiesCamel
     use AccessorCamelTrait;
     use SerializableTrait;
 
-    public $public = 'public';
-    public $publicWithLazyGetter = 'publicWithLazyGetter';
+    public string $public = 'public';
+    public string $publicWithLazyGetter = 'publicWithLazyGetter';
 
-    protected function lazyGetPublicWithLazyGetter()
+    protected function lazyGetPublicWithLazyGetter(): string
     {
         return 'VALUE: publicWithLazyGetter';
     }
 
-    protected $protected = 'protected';
-    protected $protectedWithGetter = 'protectedWithGetter';
-    protected $protectedWithSetter = 'protectedWithSetter';
-    protected $protectedWithGetterAndSetter = 'protectedWithGetterAndSetter';
-    protected $protectedWithLazyGetter = 'protectedWithLazyGetter';
+    protected string $protected = 'protected';
+    protected string $protectedWithGetter = 'protectedWithGetter';
+    protected string $protectedWithSetter = 'protectedWithSetter';
+    protected string $protectedWithGetterAndSetter = 'protectedWithGetterAndSetter';
+    protected string $protectedWithLazyGetter = 'protectedWithLazyGetter';
 
-    protected function getProtectedWithGetter()
+    protected function getProtectedWithGetter(): string
     {
         return 'VALUE: protectedWithGetter';
     }
 
-    protected function setProtectedWithSetter()
+    protected function setProtectedWithSetter(): void
     {
     }
 
-    protected function getProtectedWithGetterAndSetter()
+    protected function getProtectedWithGetterAndSetter(): string
     {
         return 'VALUE: protectedWithGetter';
     }
 
-    protected function setProtectedWithGetterAndSetter()
+    protected function setProtectedWithGetterAndSetter(): void
     {
     }
 
-    protected function lazyGetProtectedWithLazyGetter()
+    protected function lazyGetProtectedWithLazyGetter(): string
     {
         return 'VALUE: protectedWithLazyGetter';
     }

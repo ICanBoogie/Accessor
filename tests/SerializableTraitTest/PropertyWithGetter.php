@@ -17,9 +17,9 @@ class A implements HasAccessor
  */
 class PropertyWithGetter extends A
 {
-    public $property = "value";
+    public string $property = "value";
 
-    protected function lazy_get_property()
+    protected function lazy_get_property(): string
     {
         return "lazy_value";
     }

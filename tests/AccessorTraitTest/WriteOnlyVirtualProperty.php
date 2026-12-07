@@ -12,9 +12,9 @@ class WriteOnlyVirtualProperty implements HasAccessor
 {
     use AccessorTrait;
 
-    public $another_property;
+    public ?string $another_property = null;
 
-    protected function set_property($value)
+    protected function set_property(string $value): void
     {
         $this->another_property = $value;
     }

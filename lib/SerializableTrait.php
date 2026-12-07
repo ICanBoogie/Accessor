@@ -17,10 +17,13 @@ use function get_object_vars;
 trait SerializableTrait
 {
     /**
+     * @return string[]
+     *
      * @throws ReflectionException
      */
     public function __sleep()
     {
+        // @phpstan-ignore return.type (PHP ignores the keys, and overrides rely on them to add or remove properties)
         return $this->accessor_sleep();
     }
 
@@ -37,6 +40,8 @@ trait SerializableTrait
      * property is discarded.
      *
      * Note that façade properties are also included.
+     *
+     * @return string[]
      *
      * @throws ReflectionException
      */
@@ -60,7 +65,7 @@ trait SerializableTrait
             }
         }
 
-        foreach (AccessorReflection::resolve_facade_properties($this) as $name => $property) {
+        foreach (AccessorReflection::resolve_facade_properties($this::class) as $name => $property) {
             $properties[$name] = "\x00" . $property->class . "\x00" . $name;
         }
 

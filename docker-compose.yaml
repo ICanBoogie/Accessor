@@ -1,25 +1,28 @@
 ---
-version: "3.2"
 services:
   app81:
     build:
       context: .
       args:
-        PHP_VERSION: '8.1'
+        PHP_VERSION: "8.1"
     environment:
       PHP_IDE_CONFIG: 'serverName=icanboogie-accessor'
     volumes:
-    - .:/app:delegated
-    - ~/.composer:/root/.composer:delegated
+      - .:/app:delegated
+      - composer-cache:/opt/composer/cache
     working_dir: /app
-  app82:
+
+  app85:
     build:
       context: .
       args:
-        PHP_VERSION: '8.2'
+        PHP_VERSION: "8.5"
     environment:
       PHP_IDE_CONFIG: 'serverName=icanboogie-accessor'
     volumes:
-    - .:/app:delegated
-    - ~/.composer:/root/.composer:delegated
+      - .:/app:delegated
+      - composer-cache:/opt/composer/cache
     working_dir: /app
+
+volumes:
+  composer-cache: ~

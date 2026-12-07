@@ -14,14 +14,14 @@ class DateTimeProperty implements HasAccessor
     use AccessorTrait;
     use SerializableTrait;
 
-    private $datetime;
+    private \DateTime|string|null $datetime = null;
 
-    protected function set_datetime($datetime)
+    protected function set_datetime(\DateTime|string|null $datetime): void
     {
         $this->datetime = $datetime;
     }
 
-    protected function get_datetime()
+    protected function get_datetime(): \DateTime
     {
         $datetime = $this->datetime;
 

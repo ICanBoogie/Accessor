@@ -12,14 +12,14 @@ class WriteOnlyPrivateProperty implements HasAccessor
 {
     use AccessorTrait;
 
-    private $property;
+    private ?string $property = null;
 
-    protected function set_property($value)
+    protected function set_property(string $value): void
     {
         $this->property = $value;
     }
 
-    public function check()
+    public function check(): ?string
     {
         return $this->property;
     }

@@ -9,13 +9,13 @@ class HasPropertyFixtureCamel
 {
     use AccessorCamelTrait;
 
-    public $public;
-    protected $protected;
-    private $private;
+    public mixed $public = null;
+    protected mixed $protected = null;
+    private mixed $private = null;
 
-    public $unsetPublic;
-    protected $unsetProtected;
-    private $unsetPrivate;
+    public mixed $unsetPublic = null;
+    protected mixed $unsetProtected = null;
+    private mixed $unsetPrivate = null;
 
     public function __construct()
     {
@@ -24,19 +24,19 @@ class HasPropertyFixtureCamel
         unset($this->unsetPrivate);
     }
 
-    protected function getReadonly()
+    protected function getReadonly(): void
     {
     }
 
-    protected function lazyGetLazyReadonly()
+    protected function lazyGetLazyReadonly(): void
     {
     }
 
-    protected function setWriteonly()
+    protected function setWriteonly(): void
     {
     }
 
-    protected function lazySetLazyWriteonly()
+    protected function lazySetLazyWriteonly(): void
     {
     }
 }
